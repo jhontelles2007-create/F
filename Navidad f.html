@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Great Vibes', cursive;
+}
+
+/* TARJETA OCUPA TODA LA PANTALLA */
+.card {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: url("https://i.pinimg.com/1200x/b0/15/19/b01519d32922c8d3d79fa9f0eed8ae90.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CAPA OSCURA */
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.35);
+    z-index:1;
+}
+
+/* NIEVE */
+.snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index:2;
+    background:
+        radial-gradient(white 1px, transparent 2px),
+        radial-gradient(white 2px, transparent 3px),
+        radial-gradient(white 1.5px, transparent 2px);
+    background-size: 140px 140px, 200px 200px, 260px 260px;
+    animation: snow 22s linear infinite;
+}
+@keyframes snow {
+    to { background-position: 0 1000px, 0 800px, 0 600px; }
+}
+
+/* TEXTO */
+.text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 20px;
+    color: #fff6c9;
+    text-shadow: 0 0 12px #ffd700, 0 0 28px #ffae00;
+}
+.text h1{
+    margin:0;
+    font-size: clamp(48px, 8vw, 120px);
+}
+.text p{
+    margin-top: 18px;
+    font-size: clamp(18px, 3vw, 36px);
+    font-family: Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="snow"></div>
+    <div class="text">
+        <h1>¡Feliz Navidad!</h1>
+        <p>Que la magia de la Navidad llene tu hogar de amor y felicidad</p>
+    </div>
+</div>
+
+</body>
+</html>
